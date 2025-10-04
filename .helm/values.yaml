@@ -1,0 +1,8 @@
+backend_config:
+  URL: true-steady-stinkbug.ngrok-free.app/api
+  PORT: 443
+web:
+  dns: true-steady-stinkbug.ngrok-free.app
+  port: 80
+image:
+  name: fullggfront

@@ -13,94 +13,278 @@
 	src: url(../fonts/RasterForgeRegular-JpBgm.ttf);
 }
 
-@media screen and (max-width: 480px) {
+body {
+	margin: 0;
+	height: 100vh;
+	font-family: Chava;
+	touch-action: manipulation;
+	font-weight: 100;
+}
+
+#root {
+	height: 100vh;
+}
+
+.content {
+	width: 100vw;
+	height: 100vh;
+	position: relative;
+	display: flex;
+	justify-content: center;
+}
+
+.content>div {
+	max-width: 700px;
+}
+
+.wrapper {
+	width: 100%;
+	height: 100%;
+	place-content: center;
+	display: grid;
+	position: fixed;
+}
+
+.modal {
+	background-color: #524f03;
+	box-shadow:
+		10px 0 #ded938bc,
+		-10px 0 #ded938bc,
+		0 10px #ded938bc,
+		0 -10px #ded938bc;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 15px;
+}
+
+.authHeader {}
+
+.authInput {
+	width: 100%;
+	font-size: 14px;
+	color: #ded838;
+	/* ярко-зеленый цвет, как в ретро-терминалах */
+	background-color: #000000;
+	/* черный фон */
+	/* border: 4px solid #ded838; толстая пиксельная рамка */
+	outline: none;
+	padding: 8px 12px;
+	box-sizing: border-box;
+	image-rendering: pixelated;
+	/* для четкости пикселей */
+	letter-spacing: 2px;
+	/* увеличенный межбуквенный интервал */
+	box-shadow:
+		1px 0 #ded838,
+		-1px 0 #ded838,
+		0 1px #ded838,
+		0 -1px #ded838;
+	border-radius: 0;
+	/* без скруглений */
+	caret-color: #ded838;
+}
+
+.authInput::placeholder {
+	color: #e3dd3c93;
+	opacity: 1;
+}
+
+.pixelButton {
+	color: #ded838;
+	background-color: #000000;
+	border: 4px solid #ded838;
+	padding: 12px 24px;
+	cursor: pointer;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	box-sizing: border-box;
+	user-select: none;
+	outline: none;
+	transition:
+		background-color 0.1s,
+		color 0.1s;
+	border-radius: 0;
+	box-shadow: 4px 4px 0 #e3dd3c93;
+	position: relative;
+}
+
+.pixelButton:hover {
+	background-color: #007700;
+	color: #00ff00;
+}
+
+.pixelButton:active {
+	box-shadow: none;
+	top: 4px;
+	left: 4px;
+}
+
+.pixelButton:disabled {
+	filter: grayscale(1);
+}
+
+/* @media screen and (max-width: 480px) { */
+*:not(input) {
+	/* margin: 0;
+	padding: auto; */
+	box-sizing: border-box;
+}
+
+/* html {
+	height: 100%;
+} */
+
+body {
+	background: linear-gradient(#060698, #6088e4);
+	color: white;
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+}
+
+a {
+	color: white;
+}
+
+*:not(li) {
+	overflow: hidden;
+	background-size: 100% 100%;
+}
+
+/* a {
+	list-style: none;
+	color: white;
+} */
+/* Название */
+
+.title {
+	font-family: Pixelated;
+	font-size: 2rem;
+	display: flex;
+	justify-content: center;
+}
+
+/* Секция Профиля*/
+
+.menu_grid {
+	display: grid;
+	grid-template-columns: 1fr 2fr 1fr;
+	grid-template-rows: 1fr 1fr;
+}
+
+.mainMenu {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+}
+
+.hp {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.energy {
+	font-family: Chava;
+}
+
+.profile {
+	display: flex;
+	flex-direction: column;
+	grid-row: 1 / span 2;
+	align-items: center;
+}
+
+.profile_title {
+	font-family: Chava;
+	text-align: center;
+	font-size: 2rem;
+	overflow-wrap: anywhere;
+}
+
+.keybid_title {
+	font-family: Chava;
+	font-size: 1rem;
+	text-align: center;
+}
+
+/* Секция прогресса */
+.progress_bar {
+	border-radius: 2rem;
+	height: 1.2rem;
+}
+
+/* Секция карты */
+.map {
+	position: relative;
+	display: flex;
+	justify-content: center;
+}
+
+.map_title {
+	position: absolute;
+	font-family: Chava;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	font-size: 3rem;
+	text-shadow: 4px 4px 0.5px rgb(0, 0, 0);
+}
+
+.mapWrapper {
+	width: 100%;
+	height: 100%;
+	background-image: url(../img/map.png);
+	position: relative;
+}
+
+/* Секция института */
+/* } */
+
+.institute_main {
+	background-image: url(../img/institute_office.png);
+	background-repeat: no-repeat;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	width: 100%;
+}
+
+.Barber_grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	place-items: center;
+}
+
+.barber {
+	background-image: url(../img/barber_office.png);
+	background-repeat: no-repeat;
+	width: 100%;
+	overflow: auto;
+	height: 100vh;
+}
+
+.bank {
+	background-image: url(../img/bank_office.png);
+	background-repeat: no-repeat;
+	width: 100%;
+}
+
+.mainAvatar {
+	grid-row-start: 1;
+	grid-column-start: 1;
+
+	grid-row-end: 2;
+	grid-column-end: 3;
+}
+
+@media (pointer: coarse) and (hover: none) {
 	* {
-		margin: 0;
-		padding: auto;
-		box-sizing: border-box;
+		cursor: none;
 	}
+}
 
-	html {
-		height: 100%;
-	}
-
-	body {
-		background: linear-gradient(#060698, #6088e4);
-		color: white;
-	}
-
-	a {
-		list-style: none;
-		color: white;
-	}
-	/* Название */
-
-	.title {
-		font-family: Pixelated;
-		font-size: 2.6rem;
-		display: flex;
-		justify-content: center;
-	}
-
-	/* Секция Профиля*/
-
-	.menu_grid {
-		display: grid;
-		grid-template-columns: 1fr 2fr 1fr;
-		grid-template-rows: 1fr 1fr;
-		width: 100%;
-		height: 100%;
-	}
-
-	.hp {
-		grid-column: 1;
-		grid-row: 1;
-	}
-
-	.energy {
-		font-family: Chava;
-	}
-
-	.profile {
-		display: flex;
-		flex-direction: column;
-		grid-row: 1 / span 2;
-		align-items: center;
-	}
-
-	.profile_title {
-		font-family: Chava;
-		text-align: center;
-		font-size: 2rem;
-	}
-
-	.keybid_title {
-		font-family: Chava;
-		font-size: 1rem;
-		text-align: center;
-	}
-	/* Секция прогресса */
-	.progress_bar {
-		border-radius: 2rem;
-		height: 1.2rem;
-	}
-
-	/* Секция карты */
-	.map {
-		position: relative;
-		display: flex;
-		justify-content: center;
-	}
-
-	.map_title {
-		position: absolute;
-		font-family: Chava;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		font-size: 3rem;
-		text-shadow: 4px 4px 0.5px rgb(0, 0, 0);
-	}
-
-	/* Секция института */
+.textShadow {
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
 }

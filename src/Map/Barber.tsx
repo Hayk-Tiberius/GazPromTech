@@ -1,11 +1,10 @@
-import { Link } from 'react-router-dom';
-import barber_office from '../img/barber_office.png';
-import home from '../img/home.png';
-import map_icon from '../img/map_icon.png';
 import ChangePhoto from './BarberApp.tsx';
+import { HomeButton } from '../HomeButton.tsx';
+import { MapButton } from '../MapButton.tsx';
 
 const Barber = () => {
 	return (
+<<<<<<< HEAD
 		<main
 			className='barber'
 			style={{
@@ -34,6 +33,12 @@ const Barber = () => {
 					style={{ position: 'absolute', left: '5.3rem', top: '48rem', width: '5rem' }}
 				/>
 			</Link>
+=======
+		<main className='barber'>
+			<ChangePhoto />
+			<HomeButton />
+			<MapButton />
+>>>>>>> 9f0fab1ca5e8591abafd4dfa972cd5dc59ad2496
 		</main>
 	);
 };

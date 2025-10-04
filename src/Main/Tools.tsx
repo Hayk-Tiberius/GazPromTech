@@ -1,32 +1,22 @@
-import { type FC, useEffect, useState } from 'react';
+import { type FC } from 'react';
 import './App.css';
-import sendHp, { fetchApi } from '../Back-end/Back-end.tsx';
 import heart from '../img/heart.png';
 
 type HpProps = {
 	count: number;
 };
 
-const ShowCount = () => {
-	const [serverCount, setServerCount] = useState<number | null>(null);
-
-	useEffect(() => {
-		fetchApi(`hp_update`, { method: 'GET' })
-			.then((data) => setServerCount(data.count))
-			.catch((err) => console.error('Ошибка при получении count:', err));
-	}, []);
-
-	return <div>Значение count на бэке: {serverCount}</div>;
-};
-
 const Hp = ({ count }: HpProps) => {
+<<<<<<< HEAD
 	useEffect(() => {
 		// отправляем бэкенд
 		sendHp();
 	}, [count]);
+=======
+>>>>>>> 9f0fab1ca5e8591abafd4dfa972cd5dc59ad2496
 	return (
 		<div>
-			<span className='energy'>Энергия: {count}</span>
+			<span className='energy'>Энергия:</span>
 
 			<div style={{ display: 'flex', gap: '0.1rem' }}>
 				{Array.from({ length: count }).map((_, index) => (
@@ -48,7 +38,12 @@ type Salary = {
 };
 
 const SalaryMoney: FC<Salary> = ({ salary }) => {
-	return <span>your salary is {salary}</span>;
+	return (
+		<>
+			<span>Зарплата: </span>
+			<div>{salary}</div>
+		</>
+	);
 };
 
 type KeyRandom = {
@@ -74,15 +69,16 @@ type ProgressBar = {
 	progress: number;
 };
 
-const Progress = ({ progress }: ProgressBar, { salary }: Salary) => {
-	const purpose = 2000000;
-	const purpose_percent = (salary / purpose) * 100;
+const Progress = ({ progress }: ProgressBar) => {
 	return (
-		<div
-			className='progress_bar'
-			style={{ color: 'red', width: `${progress}%`, backgroundImage: `linear-gradient(90deg, #3CFFB9 ${purpose_percent}%, white ${100 - purpose}%` }}
-		></div>
+		<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+			<h4>Цель 10_000_000</h4>
+			<div
+				className='progress_bar'
+				style={{ color: 'red', width: '100%', backgroundImage: `linear-gradient(to right, #3CFFB9 0%, #3CFFB9 ${progress}%, white ${progress}%, white 100%` }}
+			></div>
+		</div>
 	);
 };
 
-export { Welcome, Progress, SalaryMoney, KeyBid, Hp, ShowCount };
+export { Welcome, Progress, SalaryMoney, KeyBid, Hp };
