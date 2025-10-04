@@ -52,13 +52,26 @@ const ProfileImage = [
 ];
 
 const ChangePhoto: FC = () => {
-	const [index] = useState(0);
-
+	const [index,setIndex] = useState(0);
+	
+	const nextPhoto = () => {
+		if (ProfileImage[index].id>0){
+			setIndex(ProfileImage[index].id);
+		}
+	}
 	return (
+		<>
 		<img
 			src={ProfileImage[index].ImageUrl}
 			alt=''
 		/>
+		<button onClick={nextPhoto}>Следующий</button>
+		{Array.from({ length: ProfileImage[index].id }).map((_, index) => (
+				<div key={index}>{index}</div>
+				
+			))}
+
+		</>
 	);
 };
 

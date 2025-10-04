@@ -21,7 +21,7 @@ const ShowCount = () => {
 
 const Hp = ({ count }: HpProps) => {
 	useEffect(() => {
-		// отправляем hp на бэкенд при монтировании
+		// отправляем бэкенд
 		sendHp();
 	}, [count]);
 	return (

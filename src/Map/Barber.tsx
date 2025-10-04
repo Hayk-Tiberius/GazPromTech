@@ -14,10 +14,12 @@ const Barber = () => {
 				width: '100%',
 				height: '100vh',
 			}}
-		>
+		>	
+			<main className='Barber'>
 			<div>
 				<ChangePhoto />
 			</div>
+			</main>
 			<Link to='/'>
 				<img
 					src={home}
